@@ -8,7 +8,6 @@ import (
 	"go.uber.org/zap/zaptest"
 	v1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	"github.com/selebrow/selebrow/mocks"
@@ -111,19 +110,15 @@ func TestTemplatedBrowserConverter_ToPod(t *testing.T) {
 	g.Expect(err).ToNot(HaveOccurred())
 
 	g.Expect(pod).To(Equal(v1.Pod{
-		TypeMeta: metav1.TypeMeta{
-			Kind:       "Pod",
-			APIVersion: "v1",
+		Kind:         "Pod",
+		APIVersion:   "v1",
+		GenerateName: "browser-test-12345-",
+		Labels: map[string]string{
+			"lineage": "321",
+			"k1":      "v1",
 		},
-		ObjectMeta: metav1.ObjectMeta{
-			GenerateName: "browser-test-12345-",
-			Labels: map[string]string{
-				"lineage": "321",
-				"k1":      "v1",
-			},
-			Annotations: map[string]string{
-				"project-name": "test-proj",
-			},
+		Annotations: map[string]string{
+			"project-name": "test-proj",
 		},
 		Spec: v1.PodSpec{
 			Containers: []v1.Container{
@@ -172,11 +167,9 @@ func TestTemplatedBrowserConverter_ToPod(t *testing.T) {
 						},
 					},
 					ReadinessProbe: &v1.Probe{
-						ProbeHandler: v1.ProbeHandler{
-							HTTPGet: &v1.HTTPGetAction{
-								Path: "/wd/ready",
-								Port: intstr.FromInt(1234),
-							},
+						HTTPGet: &v1.HTTPGetAction{
+							Path: "/wd/ready",
+							Port: intstr.FromInt(1234),
 						},
 					},
 				},

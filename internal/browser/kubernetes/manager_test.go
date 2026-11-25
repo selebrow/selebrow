@@ -12,7 +12,6 @@ import (
 	"go.uber.org/zap/zaptest"
 	v1 "k8s.io/api/core/v1"
 	k8sErr "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/wait"
 
 	"github.com/selebrow/selebrow/internal/browser/kubernetes"
@@ -52,7 +51,7 @@ func TestKubernetesBrowserManager_Allocate(t *testing.T) {
 
 	caps := createCaps("safari", "135", "def", false)
 
-	pod := v1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "mypod"}}
+	pod := v1.Pod{Name: "mypod"}
 	bc.EXPECT().ToPod(cfg, caps).Return(pod, nil)
 	client.EXPECT().CreatePod(context.TODO(), &pod).Return(&pod, nil).Once()
 	w.EXPECT().WaitPodReady(context.TODO(), "mypod").Return("1.2.3.4", nil).Once()
@@ -121,7 +120,7 @@ func TestKubernetesBrowserManager_AllocateCreatePodError(t *testing.T) {
 
 	caps := createCaps("safari", "135", "def", false)
 
-	pod := v1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "nocreate"}}
+	pod := v1.Pod{Name: "nocreate"}
 	bc.EXPECT().ToPod(models.BrowserImageConfig{}, caps).Return(pod, nil)
 	client.EXPECT().CreatePod(context.TODO(), &pod).Return(&pod, errors.New("test pod create error")).Once()
 	_, err := mgr.Allocate(context.TODO(), testBrowserProtocol, caps)
@@ -145,7 +144,7 @@ func TestKubernetesBrowserManager_AllocateCreatePodError_Backoff(t *testing.T) {
 
 	caps := createCaps("safari", "135", "def", false)
 
-	pod := v1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "nocreate"}}
+	pod := v1.Pod{Name: "nocreate"}
 	bc.EXPECT().ToPod(models.BrowserImageConfig{}, caps).Return(pod, nil)
 	client.EXPECT().CreatePod(context.TODO(), &pod).Return(nil, k8sErr.NewInternalError(errors.New("test pod retryable error"))).Twice()
 	_, err := mgr.Allocate(context.TODO(), testBrowserProtocol, caps)
@@ -166,7 +165,7 @@ func TestKubernetesBrowserManager_AllocatePodWatchError(t *testing.T) {
 
 	caps := createCaps("chrome", "135", "def", false)
 
-	pod := v1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "nostart"}}
+	pod := v1.Pod{Name: "nostart"}
 	bc.EXPECT().ToPod(models.BrowserImageConfig{}, caps).Return(pod, nil)
 	client.EXPECT().CreatePod(context.TODO(), &pod).Return(&pod, nil).Once()
 	w.EXPECT().WaitPodReady(context.TODO(), "nostart").Return("", errors.New("test pod watch error")).Once()

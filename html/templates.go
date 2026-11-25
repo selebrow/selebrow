@@ -39,7 +39,7 @@ func NewTemplateRenderer(fSys fs.FS) (*TemplateRenderer, error) {
 	}, nil
 }
 
-func (t *TemplateRenderer) Render(w io.Writer, name string, data interface{}, _ echo.Context) error {
+func (t *TemplateRenderer) Render(w io.Writer, name string, data any, _ echo.Context) error {
 	if devMode {
 		t.m.Lock()
 		defer t.m.Unlock()

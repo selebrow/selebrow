@@ -74,7 +74,7 @@ func (s *WDSessionController) CreateSession(ctx echo.Context) error {
 	ev.BrowserName = caps.GetName()
 	ev.BrowserVersion = caps.GetVersion()
 	if s.l.Desugar().Core().Enabled(zap.DebugLevel) {
-		var c map[string]interface{}
+		var c map[string]any
 		// error can't happen (already checked in capabilities.NewCapabilities above)
 		_ = json.Unmarshal(caps.GetRawCapabilities(), &c)
 		s.l.Debugw("Webdriver session requested", zap.Any("caps", c))
@@ -121,7 +121,7 @@ func (s *WDSessionController) DeleteSession(ctx echo.Context) error {
 	s.srv.DeleteSession(sess)
 	s.eb.Publish(evmodels.NewSessionReleasedEvent(ev))
 
-	return ctx.JSON(http.StatusOK, map[string]interface{}{
+	return ctx.JSON(http.StatusOK, map[string]any{
 		"value": nil,
 	})
 }

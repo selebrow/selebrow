@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"os/signal"
+	"slices"
 	"sync"
 	"syscall"
 	"time"
@@ -68,8 +69,8 @@ func (h *Handler) performShutdown(ctx context.Context) <-chan struct{} {
 		wg.Add(1)
 		go func(hooks []ShutdownHook) {
 			defer wg.Done()
-			for i := len(hooks) - 1; i >= 0; i-- {
-				if err := hooks[i](ctx); err != nil {
+			for _, hook := range slices.Backward(hooks) {
+				if err := hook(ctx); err != nil {
 					h.l.Warnw("shutdown hook failed", zap.Error(err))
 				}
 			}

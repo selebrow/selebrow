@@ -33,7 +33,7 @@ type (
 
 	TemplatedBrowserConverter struct {
 		tmpl          *template.Template
-		vals          map[string]interface{}
+		vals          map[string]any
 		ciEnvironment ciContext
 		lineage       string
 		logger        *zap.SugaredLogger
@@ -42,25 +42,25 @@ type (
 	templateContext struct {
 		Browser       browserContext
 		Options       optionsContext
-		Values        map[string]interface{}
+		Values        map[string]any
 		CIEnvironment ciContext
 	}
 
 	browserContext struct {
 		Image  string
 		Cmd    []string
-		Ports  map[string]interface{}
+		Ports  map[string]any
 		Path   string
-		Env    map[string]interface{}
-		Limits map[string]interface{}
+		Env    map[string]any
+		Limits map[string]any
 	}
 
 	optionsContext struct {
-		Env        map[string]interface{}
+		Env        map[string]any
 		VNCEnabled bool
 		Resolution string
-		Labels     map[string]interface{}
-		Hosts      map[string]interface{}
+		Labels     map[string]any
+		Hosts      map[string]any
 	}
 
 	ciContext struct {
@@ -76,7 +76,7 @@ func NewTemplatedBrowserConverter(
 	values []byte,
 	logger *zap.Logger,
 ) (*TemplatedBrowserConverter, error) {
-	vals := make(map[string]interface{})
+	vals := make(map[string]any)
 	if len(values) > 0 {
 		err := yaml.Unmarshal(values, &vals)
 		if err != nil {
@@ -172,17 +172,17 @@ func buildBrowserContext(cfg models.BrowserImageConfig, version string, vncEnabl
 		return browserContext{}, models.NewBadRequestError(errors.Errorf("image tag is missing for version %s", version))
 	}
 
-	var brPorts = make(map[string]interface{})
+	var brPorts = make(map[string]any)
 	for k, v := range cfg.GetPorts(vncEnabled) {
 		brPorts[string(k)] = v
 	}
 
-	brLimits := make(map[string]interface{}, len(cfg.Limits))
+	brLimits := make(map[string]any, len(cfg.Limits))
 	for k, v := range cfg.Limits {
 		brLimits[k] = v
 	}
 
-	env := make(map[string]interface{}, len(cfg.Env))
+	env := make(map[string]any, len(cfg.Env))
 	for k, v := range cfg.Env {
 		env[k] = v
 	}
@@ -197,7 +197,7 @@ func buildBrowserContext(cfg models.BrowserImageConfig, version string, vncEnabl
 	}, nil
 }
 
-func toYAML(v interface{}) (string, error) {
+func toYAML(v any) (string, error) {
 	data, err := yaml.Marshal(v)
 	if err != nil {
 		return "", err
@@ -205,8 +205,8 @@ func toYAML(v interface{}) (string, error) {
 	return strings.TrimSuffix(string(data), "\n"), nil
 }
 
-func parseEnv(env []string) map[string]interface{} {
-	res := make(map[string]interface{})
+func parseEnv(env []string) map[string]any {
+	res := make(map[string]any)
 	for _, e := range env {
 		var value string
 		v := strings.SplitN(e, "=", 2)
@@ -218,15 +218,15 @@ func parseEnv(env []string) map[string]interface{} {
 	return res
 }
 
-func getLabels(labels map[string]string) map[string]interface{} {
-	res := make(map[string]interface{})
+func getLabels(labels map[string]string) map[string]any {
+	res := make(map[string]any)
 	for k, v := range labels {
 		res[k] = v
 	}
 	return res
 }
 
-func getHosts(hosts []string) map[string]interface{} {
+func getHosts(hosts []string) map[string]any {
 	ipMap := make(map[string][]string)
 	for _, h := range hosts {
 		v := strings.SplitN(h, ":", 2)
@@ -236,7 +236,7 @@ func getHosts(hosts []string) map[string]interface{} {
 		ipMap[v[1]] = append(ipMap[v[1]], v[0])
 	}
 
-	res := make(map[string]interface{})
+	res := make(map[string]any)
 	for k, v := range ipMap {
 		res[k] = v
 	}

@@ -6,8 +6,8 @@ import (
 	"net"
 	"os"
 	"time"
+	"uuid"
 
-	"github.com/google/uuid"
 	"github.com/pkg/errors"
 	"go.uber.org/zap"
 	"golang.org/x/net/proxy"
@@ -22,7 +22,7 @@ import (
 const tcpConnectionReadTimeout = 20 * time.Millisecond
 
 var (
-	genSessionID = uuid.NewString
+	genSessionID = func() string { return uuid.New().String() }
 )
 
 type PWSessionService struct {

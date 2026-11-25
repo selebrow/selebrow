@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"uuid"
 
-	"github.com/google/uuid"
 	"github.com/pkg/errors"
 	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
@@ -94,7 +94,7 @@ var (
 	validPortMappingModes     = []PortMappingMode{PortMappingAuto, PortMappingEnabled, PortMappingDisabled}
 	validPortMappingModesHelp = quoteStrings(validPortMappingModes)
 
-	genLineage = uuid.NewString
+	genLineage = func() string { return uuid.New().String() }
 )
 
 type (

@@ -4,8 +4,7 @@ import (
 	"context"
 	"net/url"
 	"time"
-
-	"github.com/google/uuid"
+	"uuid"
 
 	"github.com/selebrow/selebrow/pkg/browser"
 	"github.com/selebrow/selebrow/pkg/models"

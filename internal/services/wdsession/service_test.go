@@ -98,8 +98,8 @@ func TestWDSessionServiceImpl_CreateSession(t *testing.T) {
 		g.Expect(sess.ReqCaps()).To(BeIdenticalTo(caps))
 		g.Expect(sess.Browser()).To(BeIdenticalTo(br))
 		g.Expect(sess.Platform()).To(Equal("CP/M"))
-		g.Expect(sess.Resp()).To(Equal(map[string]interface{}{
-			"value": map[string]interface{}{
+		g.Expect(sess.Resp()).To(Equal(map[string]any{
+			"value": map[string]any{
 				"sessionId": "123",
 			},
 		}))

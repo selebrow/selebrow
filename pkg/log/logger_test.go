@@ -33,7 +33,7 @@ func TestNewConsoleLogger_JSON(t *testing.T) {
 	got, err := os.ReadFile(out)
 	g.Expect(err).ToNot(HaveOccurred())
 
-	var val map[string]interface{}
+	var val map[string]any
 	err = json.NewDecoder(bytes.NewBuffer(got)).Decode(&val)
 	g.Expect(err).ToNot(HaveOccurred())
 	g.Expect(err)

@@ -187,7 +187,7 @@ func (s *WDSessionService) proxyCreateSession(
 	u url.URL,
 	host string,
 	caps capabilities.Capabilities,
-) (map[string]interface{}, error) {
+) (map[string]any, error) {
 	u.Path = path.Join(u.Path, router.SessionPath)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, u.String(), bytes.NewReader(caps.GetRawCapabilities()))
 	if err != nil {
@@ -207,7 +207,7 @@ func (s *WDSessionService) proxyCreateSession(
 		return nil, errors.Errorf("Create request failed on %s with HTTP code %d: %s", req.URL, resp.StatusCode, string(respBody))
 	}
 
-	var res map[string]interface{}
+	var res map[string]any
 	if err := json.NewDecoder(resp.Body).Decode(&res); err != nil {
 		return nil, err
 	}
@@ -215,7 +215,7 @@ func (s *WDSessionService) proxyCreateSession(
 	return res, nil
 }
 
-func extractSessionID(resp map[string]interface{}) (string, error) {
+func extractSessionID(resp map[string]any) (string, error) {
 	id, ok := resp["sessionId"]
 	if ok {
 		sess, ok := id.(string)
@@ -231,7 +231,7 @@ func extractSessionID(resp map[string]interface{}) (string, error) {
 		return "", errors.New("wrong response structure")
 	}
 
-	sessIDMap, ok := value.(map[string]interface{})
+	sessIDMap, ok := value.(map[string]any)
 	if !ok {
 		return "", errors.New("failed to cast value to map")
 	}

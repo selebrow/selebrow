@@ -687,9 +687,7 @@ func getExpHostConfig(portBindings network.PortMap) *container.HostConfig {
 			"/tmp":     "opts",
 			"/var/tmp": "",
 		},
-		Resources: container.Resources{
-			Memory:   107911053312000,
-			NanoCPUs: 1000000000,
-		},
+		Memory:   107911053312000,
+		NanoCPUs: 1000000000,
 	}
 }

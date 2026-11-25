@@ -3,6 +3,7 @@ package controllers
 import (
 	"context"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -428,9 +429,7 @@ func getPWContext(name, flavor, version string, q url.Values) (echo.Context, *ht
 	c.SetParamNames(router.NameParam, router.VersionParam)
 	c.SetParamValues(name, version)
 	c.QueryParams().Set(router.FlavorQParam, flavor)
-	for k, v := range q {
-		c.QueryParams()[k] = v
-	}
+	maps.Copy(c.QueryParams(), q)
 	return c, rec
 }
 

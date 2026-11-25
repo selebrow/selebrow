@@ -142,10 +142,7 @@ func (p *IdleBrowserPool) pushIdle(wd *PooledBrowser) {
 	defer p.m.Unlock()
 
 	expireTime := wd.tm.Add(p.maxAge)
-	timeout := time.Until(expireTime)
-	if timeout > p.idleTimeout {
-		timeout = p.idleTimeout
-	}
+	timeout := min(time.Until(expireTime), p.idleTimeout)
 
 	wd.idle = time.AfterFunc(timeout, func() {
 		p.evictIdle(wd)

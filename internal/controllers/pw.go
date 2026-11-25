@@ -287,7 +287,7 @@ func (p *PWController) parsePWOptions(c echo.Context) (*pwOptions, error) {
 			return opts, errors.Wrap(err, "bad vnc parameter")
 		}
 		opts.VNCEnabled = v
-		opts.LaunchOpts.Headless = ref(!v)
+		opts.LaunchOpts.Headless = new(!v)
 	}
 
 	if headless := c.QueryParam(PWHeadlessParamQ); headless != "" {
@@ -295,7 +295,7 @@ func (p *PWController) parsePWOptions(c echo.Context) (*pwOptions, error) {
 		if err != nil {
 			return opts, errors.Wrap(err, "bad headless parameter")
 		}
-		opts.LaunchOpts.Headless = ref(h)
+		opts.LaunchOpts.Headless = new(h)
 	}
 
 	if opts.LaunchOpts.Headless != nil && !*opts.LaunchOpts.Headless {
@@ -357,7 +357,7 @@ func (p *PWController) parsePWOptions(c echo.Context) (*pwOptions, error) {
 func validateLaunchOpts(opts pwLaunchOptions) error {
 	for k, v := range opts.FirefoxUserPrefs {
 		switch v.(type) {
-		case map[string]interface{}, []interface{}, nil:
+		case map[string]any, []any, nil:
 			return errors.Errorf("invalid firefoxUserPref %s value, only primitive non null types allowed", k)
 		default:
 		}
@@ -413,8 +413,4 @@ func parsePlaywrightLabels(labels []string) (map[string]string, error) {
 		res[v[0]] = v[1]
 	}
 	return res, nil
-}
-
-func ref[T any](v T) *T {
-	return &v
 }

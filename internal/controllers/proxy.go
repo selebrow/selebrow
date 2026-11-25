@@ -104,8 +104,8 @@ func (p *ProxyController) RewriteProxyUrl(next echo.HandlerFunc) echo.HandlerFun
 		if len(p.rules) > 0 {
 			proxyURL, _ := c.Get(ProxyURLKey).(*url.URL)
 			for k, v := range p.rules {
-				if strings.HasSuffix(proxyURL.Path, k) {
-					proxyURL.Path = strings.TrimSuffix(proxyURL.Path, k) + v
+				if before, ok := strings.CutSuffix(proxyURL.Path, k); ok {
+					proxyURL.Path = before + v
 					break
 				}
 			}

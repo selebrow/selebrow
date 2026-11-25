@@ -76,8 +76,8 @@ func TestWDSessionController_CreateSession(t *testing.T) {
 	rec := httptest.NewRecorder()
 	ctx := e.NewContext(req, rec)
 
-	expResp := map[string]interface{}{
-		"value": map[string]interface{}{
+	expResp := map[string]any{
+		"value": map[string]any{
 			"sessionId": "123",
 		},
 	}
@@ -103,7 +103,7 @@ func TestWDSessionController_CreateSession(t *testing.T) {
 	g.Expect(err).To(Not(HaveOccurred()))
 	g.Expect(rec).To(HaveHTTPStatus(http.StatusOK))
 
-	var gotResp map[string]interface{}
+	var gotResp map[string]any
 	err = json.NewDecoder(rec.Body).Decode(&gotResp)
 	g.Expect(err).To(Not(HaveOccurred()))
 	g.Expect(gotResp).To(Equal(expResp))

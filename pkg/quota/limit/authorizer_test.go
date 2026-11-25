@@ -95,11 +95,9 @@ func TestLimitQuotaAuthorizer_Queue(t *testing.T) {
 
 	tCtx, tCancel := context.WithTimeout(context.TODO(), 50*time.Millisecond)
 	defer tCancel()
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		ch <- q.Reserve(tCtx)
-	}()
+	})
 	g.Eventually(ch).Should(Receive(&err))
 	g.Expect(err).To(MatchError(context.DeadlineExceeded))
 	g.Expect(q.Allocated()).To(Equal(1))

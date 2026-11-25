@@ -96,9 +96,7 @@ func TestPodWatcherImpl_Shutdown(t *testing.T) {
 
 func makePod(name, ip string, ready bool) *v1.Pod {
 	p := &v1.Pod{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: name,
-		},
+		Name: name,
 		Spec: v1.PodSpec{
 			Containers: []v1.Container{
 				{

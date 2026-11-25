@@ -16,7 +16,7 @@ type Session struct {
 	platform string
 	br       browser.Browser
 	reqCaps  capabilities.Capabilities
-	resp     map[string]interface{}
+	resp     map[string]any
 	created  time.Time
 	lastUsed time.Time
 	ctx      context.Context
@@ -28,7 +28,7 @@ func NewSession(
 	platform string,
 	br browser.Browser,
 	reqCaps capabilities.Capabilities,
-	resp map[string]interface{},
+	resp map[string]any,
 	created time.Time,
 	ctx context.Context,
 	cancel context.CancelFunc,
@@ -61,7 +61,7 @@ func (s *Session) ReqCaps() capabilities.Capabilities {
 	return s.reqCaps
 }
 
-func (s *Session) Resp() map[string]interface{} {
+func (s *Session) Resp() map[string]any {
 	return maps.Clone(s.resp)
 }
 

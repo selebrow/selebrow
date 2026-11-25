@@ -140,7 +140,7 @@ func validateCaps(caps Capabilities) error {
 	return nil
 }
 
-func decodeCapabilities(caps Capabilities, data map[string]interface{}, tag string) error {
+func decodeCapabilities(caps Capabilities, data map[string]any, tag string) error {
 	d, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
 		DecodeHook: mapstructure.TextUnmarshallerHookFunc(),
 		Result:     caps,
